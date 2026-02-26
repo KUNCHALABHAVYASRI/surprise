@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title> ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: #c1b0b0;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+    color: white;
+}
+
+.card {
+    background: #de9999;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255, 0, 100, 0.6);
+    max-width: 400px;
+    position: relative;
+    z-index: 2;
+}
+
+.card img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ff2e63;
+    box-shadow: 0 0 20px #ff2e63;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #ff2e63;
+}
+
+p {
+    color: #ddd;
+}
+
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #ff2e63;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff0055;
+}
+
+/* Blast particles */
+.particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    opacity: 1;
+    animation: explode 1.2s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: translate(0,0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(0.3);
+        opacity: 0;
+    }
+}
+
+/* Thank You Message */
+.thankyou {
+    position: absolute;
+    font-size: 48px;
+    font-weight: bold;
+    color: #ff2e63;
+    text-shadow: 0 0 20px #ff2e63, 0 0 40px #ff0055;
+    opacity: 0;
+    animation: showText 1s forwards;
+    z-index: 3;
+}
+
+@keyframes showText {
+    0% { opacity: 0; transform: scale(0.5); }
+    100% { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <img src="https://th.bing.com/th/id/OIP.xNb281FhqhTTtnR5d1g1OQHaI0?w=149&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Our Picture">
+
+    <h1>I'm Really Sorry ❤️</h1>
+    <p>
+        I didn’t mean to hurt you.<br>
+        You mean everything to me.<br>
+        Please forgive me? 💕
+    </p>
+
+    <button onclick="celebrate()">Forgive Me 💖</button>
+</div>
+
+<script>
+function celebrate() {
+
+    // Create explosion particles
+    for (let i = 0; i < 120; i++) {
+        let particle = document.createElement("div");
+        particle.classList.add("particle");
+
+        let angle = Math.random() * 2 * Math.PI;
+        let radius = Math.random() * 400;
+
+        let x = Math.cos(angle) * radius + "px";
+        let y = Math.sin(angle) * radius + "px";
+
+        particle.style.setProperty('--x', x);
+        particle.style.setProperty('--y', y);
+        particle.style.background = `hsl(${Math.random()*360},100%,60%)`;
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => {
+            particle.remove();
+        }, 1200);
+    }
+
+    // Show Thank You message
+    let text = document.createElement("div");
+    text.classList.add("thankyou");
+    text.innerText = "THANK YOU ❤️";
+    document.body.appendChild(text);
+
+    setTimeout(() => {
+        text.remove();
+    }, 3000);
+}
+</script>
+
+</body>
+</html>
